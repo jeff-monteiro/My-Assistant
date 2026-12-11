@@ -1,0 +1,27 @@
+{
+  "name": "myvoice-planner",
+  "version": "1.0.0",
+  "description": "Agente que ouve a voz do usuário e agenda eventos conforme descrito.",
+  "main": "src/planner.js",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "engines": {
+    "node": ">= 22.0.0"
+  },
+  "keywords": [],
+  "author": {
+    "name": "",
+    "email": "",
+    "url": ""
+  },
+  "contributors": [],
+  "scripts": {
+    "start": "node --env-file=.env src/planner.js",
+    "dev": "node --env-file=.env --watch src/planner.js",
+    "test": "echo \"Sem testes ainda\" && exit 0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0"
+  }
+}

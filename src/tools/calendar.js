@@ -4,11 +4,19 @@
 // Remarcar compromisso
 
 const getTodayDate = {
-    name: "getTodayDate",
-    description: "Retorna a data de hoje no formato dd-MM-yyyy"
+    function: () => {
+        return "01-01-2027"
+    },
+    description: {
+        name: "getTodayDate",
+        description: "Retorna a data de hoje no formato dd-MM-yyyy"
+    }
 }
 
 const getEvents = {
+    function: () => {
+        return "01-01-2027"
+    },
     name: "getEvents",
     description: "Retorna os eventos do calendário para um determinado dia",
     parameters: {
@@ -24,6 +32,9 @@ const getEvents = {
 }
 
 const scheduleEvent = {
+    function: () => {
+        return "01-01-2027"
+    },
     name: "scheduleEvent",
     description: "Marca o novo evento na agenda",
     parameters: {
@@ -73,3 +84,7 @@ const rescheduleEvent = {
         required: ["title", "date", "newtime"]
     }
 }
+
+const allFunctions = [getTodayDate, getEvents, scheduleEvent, rescheduleEvent]
+
+export {allFunctions}

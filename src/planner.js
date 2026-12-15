@@ -1,5 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 
+import { allFunctions as calendarFuntions } from "./tools/calendar";
+import { allFunctions as emailFunctions } from "./tools/email";
+
 const apiKey = process.env.GOOGLE_GEN_AI_API_KEY;
 
 const ai = new GoogleGenAI({ apiKey });

@@ -50,3 +50,26 @@ const scheduleEvent = {
         required: ["title", "date", "time"]
     }
 }
+
+const rescheduleEvent = {
+    name: "scheduleEvent",
+    description: "Remarca o novo evento na agenda",
+    parameters: {
+        type: "OBJECT",
+        properties: {
+            title: {
+                type: "STRING",
+                description: "O título do evento agendado",
+            },
+            date: {
+                type: "STRING",
+                description: "A data do evento, no formato dd-MM-yyyy"
+            },
+            newtime: {
+                type: "STRING",
+                description: "A nova hora que o evento está marcado, no formato HH:MM"
+            }
+        },
+        required: ["title", "date", "newtime"]
+    }
+}

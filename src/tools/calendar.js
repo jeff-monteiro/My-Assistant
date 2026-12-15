@@ -47,6 +47,6 @@ const scheduleEvent = {
                 description: "Lista de pessoas que foram convidados para o evento"
             }
         },
-        required: ["date"]
+        required: ["title", "date", "time"]
     }
 }

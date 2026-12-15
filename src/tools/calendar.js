@@ -1,0 +1,52 @@
+// Consultar data
+// Consultar calendário
+// Agendar novo compromisso
+// Remarcar compromisso
+
+const getTodayDate = {
+    name: "getTodayDate",
+    description: "Retorna a data de hoje no formato dd-MM-yyyy"
+}
+
+const getEvents = {
+    name: "getEvents",
+    description: "Retorna os eventos do calendário para um determinado dia",
+    parameters: {
+        type: "OBJECT",
+        properties: {
+            date: {
+                type: "STRING",
+                description: "A data para a qual queremos retornar os eventos, no formato dd-MM-yyyy"
+            }
+        },
+        required: ["date"]
+    }
+}
+
+const scheduleEvent = {
+    name: "scheduleEvent",
+    description: "Marca o novo evento na agenda",
+    parameters: {
+        type: "OBJECT",
+        properties: {
+            title: {
+                type: "STRING",
+                description: "O título do evento agendado",
+            },
+            date: {
+                type: "STRING",
+                description: "A data do evento, no formato dd-MM-yyyy"
+            },
+            time: {
+                type: "STRING",
+                description: "A hora que o evento está marcado, no formato HH:MM"
+            },
+            attendees: {
+                type: "ARRAY",
+                items: { type: "STRING"},
+                description: "Lista de pessoas que foram convidados para o evento"
+            }
+        },
+        required: ["date"]
+    }
+}

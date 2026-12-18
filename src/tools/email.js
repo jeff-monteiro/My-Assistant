@@ -63,8 +63,9 @@ const getEmails = {
 }
 
 const sendEmails = {
-    function: (contact , message) => {
+    function: ({ contact, message }) => {
         console.log(`**Email enviado para ${contact}: ${message} **`)
+        return "Email enviado!"
     },
     declaration: {
         name: "sendEmails",
@@ -86,3 +87,7 @@ const sendEmails = {
     }
     
 }
+
+const allFunctions = [getEmails, sendEmails]
+
+export {allFunctions}

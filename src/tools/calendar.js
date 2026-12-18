@@ -177,23 +177,15 @@ const scheduleEvent = {
 const rescheduleEvent = {
     function: ({ title, date, newTime }) => {
         const eventList = calendar[date] ?? []
+        const eventIndex = eventList.findIndex(obj => obj.title === title);
 
-        if(eventList === null){
+        if(eventIndex == -1){
             return "Evento não encontrado"
         }
 
-        const eventIndex = eventList.findIndex(obj => obj.title === title);
         calendar[date][eventIndex].time = newTime;
-        eventList.push(
-            {
-                title: title,
-                newtime: newtime,
-                attendees: attendees ?? []
-            }
-
-        )
-        calendar[date] = eventList
         return "Evento remarcado com sucesso!"
+        
     },
     description: {
         name: "scheduleEvent",

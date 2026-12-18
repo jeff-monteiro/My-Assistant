@@ -1,9 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 
-import { allFunctions as calendarFuntions } from "./tools/calendar.js";
-//import { allFunctions as emailFunctions } from "./tools/email.js";
+//import { allFunctions as calendarFuntions } from "./tools/calendar.js";
+import { allFunctions as emailFunctions } from "./tools/email.js";
 
-console.log(calendarFuntions[1].function({ date: "01-05-2026"}))
+console.log(emailFunctions[1].function({ contact: "Mãe", message: "Olá, mãe, tudo bem?"}))
 
 // const apiKey = process.env.GOOGLE_GEN_AI_API_KEY;
 

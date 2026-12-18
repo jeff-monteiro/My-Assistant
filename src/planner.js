@@ -1,51 +1,53 @@
 import { GoogleGenAI } from "@google/genai";
 
-import { allFunctions as calendarFuntions } from "./tools/calendar";
-import { allFunctions as emailFunctions } from "./tools/email";
+import { allFunctions as calendarFuntions } from "./tools/calendar.js";
+//import { allFunctions as emailFunctions } from "./tools/email.js";
 
-const apiKey = process.env.GOOGLE_GEN_AI_API_KEY;
+console.log(calendarFuntions[1].function({ date: "01-05-2026"}))
 
-const ai = new GoogleGenAI({ apiKey });
+// const apiKey = process.env.GOOGLE_GEN_AI_API_KEY;
 
-const contents = [
-    {
-        role: "user",
-        parts: [{ text: "Que dia é hoje?" }]
-    },
-]
+// const ai = new GoogleGenAI({ apiKey });
 
-let response = await ai.models.generateContent({
-    model: "gemini-3.5-flash",
-    contents: contents,
-    config: {
-        tools: [
-            {
-                functionDeclarations: [
-                    { name: "getTodayDate", description: "Essa função irá retornar a data do dia atual no formato dd-MM-yyyy"}
-                ]
-            }
-        ]
-    }
-});
+// const contents = [
+//     {
+//         role: "user",
+//         parts: [{ text: "Que dia é hoje?" }]
+//     },
+// ]
 
-contents.push(response.candidates[0].content);
+// let response = await ai.models.generateContent({
+//     model: "gemini-3.5-flash",
+//     contents: contents,
+//     config: {
+//         tools: [
+//             {
+//                 functionDeclarations: [
+//                     { name: "getTodayDate", description: "Essa função irá retornar a data do dia atual no formato dd-MM-yyyy"}
+//                 ]
+//             }
+//         ]
+//     }
+// });
 
-contents.push({
-    role: "user",
-    parts: [{
-        functionResponse: {
-            name: "getTodayDate",
-            response: { result: "11-12-2026"}
-        }
-    }]
-})
+// contents.push(response.candidates[0].content);
 
-console.log(contents)
+// contents.push({
+//     role: "user",
+//     parts: [{
+//         functionResponse: {
+//             name: "getTodayDate",
+//             response: { result: "11-12-2026"}
+//         }
+//     }]
+// })
 
-response = await ai.models.generateContent({
-    model: "gemini-3.5-flash",
-    contents: contents,
-})
+// console.log(contents)
 
-console.log(response.candidates[0].content)
+// response = await ai.models.generateContent({
+//     model: "gemini-3.5-flash",
+//     contents: contents,
+// })
+
+// console.log(response.candidates[0].content)
 
